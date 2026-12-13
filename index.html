@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Attendance Admin</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sidebar">
+  <h2>Tales Admin</h2>
+  <a href="#">📊 Dashboard</a>
+  <a href="#">👨‍🎓 Students</a>
+  <a href="#">📅 Attendance</a>
+  <a href="#" onclick="downloadBackup()">💾 Backup</a>
+</div>
+
+<div class="main">
+  <h1>Student Attendance Dashboard</h1>
+  <h1>Student Attendance Dashboard</h1>
+<button style="float:right; background:#e74c3c; color:white; border:none; padding:8px 15px; border-radius:6px; cursor:pointer;" onclick="logout()">Logout</button>
+
+  <div class="cards">
+    <div class="card"><h3>Total Students</h3><p id="total">0</p></div>
+    <div class="card"><h3>Present Today</h3><p id="present">0</p></div>
+    <div class="card"><h3>Absent Today</h3><p id="absent">0</p></div>
+    <div class="card"><h3>Attendance %</h3><p id="percent">0%</p></div>
+  </div>
+
+  <button class="btn-backup" onclick="downloadBackup()">⬇ Download CSV Backup</button>
+
+  <table id="attendanceTable">
+    <thead>
+      <tr>
+        <th>Roll No</th>
+        <th>Student Name</th>
+        <th>Date</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+</div>
+<script>
+  // Agar login nahi hai to wapas login page pe bhej do
+  if(localStorage.getItem("isLoggedIn") !== "true"){
+    window.location.href = "login.html";
+  }
+  function logout(){
+    localStorage.removeItem("isLoggedIn");
+    window.location.href = "login.html";
+  }
+</script>
+<script src="script.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
